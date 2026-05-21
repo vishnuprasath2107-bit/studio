@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Clock, Users, Zap, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Clock, Users, Zap, CheckCircle2, ArrowRight, Fuel } from 'lucide-react';
 import Link from 'next/link';
 
 export default function UserDashboard() {
