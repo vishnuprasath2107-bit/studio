@@ -18,8 +18,8 @@ export interface User {
 
 export const MOCK_USER: User = {
   id: 'user-123',
-  name: 'Alex Thompson',
-  email: 'alex@example.com',
+  name: 'Vishnu Thompson',
+  email: 'vishnu@example.com',
   role: 'user',
 };
 

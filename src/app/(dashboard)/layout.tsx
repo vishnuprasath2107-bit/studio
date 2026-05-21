@@ -63,11 +63,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex flex-col items-end">
-              <span className="text-sm font-medium text-foreground">Alex Thompson</span>
+              <span className="text-sm font-medium text-foreground">Vishnu Thompson</span>
               <span className="text-xs text-muted-foreground">Premium Fleet</span>
             </div>
             <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold">
-              AT
+              VT
             </div>
           </div>
         </header>
