@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-cng",
+      "description": "Modern CNG station with blue lighting",
+      "imageUrl": "https://picsum.photos/seed/flowcng1/1200/800",
+      "imageHint": "gas station"
+    },
+    {
+      "id": "dashboard-stat",
+      "description": "Abstract data visualization",
+      "imageUrl": "https://picsum.photos/seed/flowcng2/400/300",
+      "imageHint": "data graph"
+    }
+  ]
 }
