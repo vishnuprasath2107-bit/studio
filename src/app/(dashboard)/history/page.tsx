@@ -46,17 +46,17 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <div className="flex justify-between items-end">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
           <h1 className="text-3xl font-headline font-bold">Booking History</h1>
           <p className="text-muted-foreground">Review your past refills and download receipts.</p>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="relative">
+        <div className="flex items-center gap-4 w-full md:w-auto">
+          <div className="relative flex-1 md:flex-none">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input 
               placeholder="Search vehicle or ID..." 
-              className="pl-10 h-10 w-64 bg-secondary/20" 
+              className="pl-10 h-10 w-full md:w-64 bg-secondary/20" 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -67,7 +67,7 @@ export default function HistoryPage() {
         </div>
       </div>
 
-      <Card className="bg-card/50 border-border">
+      <Card className="bg-card border-border shadow-sm">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -83,7 +83,7 @@ export default function HistoryPage() {
             <TableBody>
               {filteredBookings.map((booking) => (
                 <TableRow key={booking.id} className="border-border hover:bg-secondary/20 transition-colors">
-                  <TableCell className="font-mono text-xs text-primary">{booking.id}</TableCell>
+                  <TableCell className="font-mono text-xs text-primary font-bold">{booking.id}</TableCell>
                   <TableCell className="font-bold">{booking.vehicleNumber}</TableCell>
                   <TableCell className="text-muted-foreground">Main Hub Station</TableCell>
                   <TableCell>{booking.slotDate} • {booking.slotTime}</TableCell>
@@ -97,7 +97,7 @@ export default function HistoryPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm" className="gap-2 text-accent">
+                    <Button variant="ghost" size="sm" className="gap-2 text-primary">
                       <QrCode className="w-4 h-4" />
                       View
                     </Button>
@@ -117,7 +117,7 @@ export default function HistoryPage() {
       </Card>
 
       <div className="flex justify-center">
-        <Button variant="ghost" className="text-muted-foreground hover:text-primary">Load More Activity</Button>
+        <Button variant="ghost" className="text-muted-foreground hover:text-primary font-bold">Load More Activity</Button>
       </div>
     </div>
   );

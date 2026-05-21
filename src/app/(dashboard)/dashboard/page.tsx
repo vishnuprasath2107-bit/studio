@@ -13,7 +13,7 @@ export default function UserDashboard() {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors shadow-lg">
+        <Card className="bg-card border-border hover:border-primary/50 transition-colors shadow-sm">
           <CardContent className="pt-6 flex flex-col items-start gap-4">
             <div className="p-3 rounded-xl bg-primary/10 text-primary">
               <Clock className="w-6 h-6" />
@@ -26,7 +26,7 @@ export default function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors shadow-lg">
+        <Card className="bg-card border-border hover:border-primary/50 transition-colors shadow-sm">
           <CardContent className="pt-6 flex flex-col items-start gap-4">
             <div className="p-3 rounded-xl bg-accent/10 text-accent">
               <Users className="w-6 h-6" />
@@ -39,7 +39,7 @@ export default function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors shadow-lg">
+        <Card className="bg-card border-border hover:border-primary/50 transition-colors shadow-sm">
           <CardContent className="pt-6 flex flex-col items-start gap-4">
             <div className="p-3 rounded-xl bg-green-500/10 text-green-500">
               <CheckCircle2 className="w-6 h-6" />
@@ -52,7 +52,7 @@ export default function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors shadow-lg">
+        <Card className="bg-card border-border hover:border-primary/50 transition-colors shadow-sm">
           <CardContent className="pt-6 flex flex-col items-start gap-4">
             <div className="p-3 rounded-xl bg-yellow-500/10 text-yellow-500">
               <Zap className="w-6 h-6" />
@@ -67,7 +67,7 @@ export default function UserDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 bg-card/50 border-border shadow-xl">
+        <Card className="lg:col-span-2 bg-card border-border shadow-sm">
           <CardHeader>
             <CardTitle className="font-headline">Recent Refill Activity</CardTitle>
             <CardDescription>Your last 5 filling transactions and their status.</CardDescription>
@@ -95,8 +95,8 @@ export default function UserDashboard() {
                   </div>
                 </div>
               ))}
-              <Button variant="outline" className="w-full border-dashed border-2 hover:border-primary hover:bg-primary/5 text-muted-foreground hover:text-primary h-12">
-                <Link href="/history" className="w-full h-full flex items-center justify-center">
+              <Button variant="outline" asChild className="w-full border-dashed border-2 hover:border-primary hover:bg-primary/5 text-muted-foreground hover:text-primary h-12">
+                <Link href="/history">
                   View All Transaction History
                 </Link>
               </Button>
@@ -104,7 +104,7 @@ export default function UserDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-primary/5 border-primary/20 shadow-2xl relative overflow-hidden group">
+        <Card className="bg-primary/5 border-primary/20 shadow-md relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
             <Zap className="w-24 h-24 text-primary" />
           </div>
