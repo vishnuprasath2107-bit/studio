@@ -1,11 +1,49 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Search, Download, ExternalLink, QrCode } from 'lucide-react';
+import { Search, Download, QrCode } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { MOCK_BOOKINGS } from '@/lib/mock-data';
 
 export default function HistoryPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  const filteredBookings = MOCK_BOOKINGS.filter(b => 
+    b.vehicleNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    b.id.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleExportCSV = () => {
+    const headers = ['Reference', 'Vehicle', 'Date', 'Time', 'Status', 'Wait Time (Min)'];
+    const rows = filteredBookings.map(b => [
+      b.id,
+      b.vehicleNumber,
+      b.slotDate,
+      b.slotTime,
+      b.status,
+      b.estimatedWaitMinutes
+    ]);
+
+    const csvContent = [
+      headers.join(','),
+      ...rows.map(r => r.join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `flowcng_history_${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       <div className="flex justify-between items-end">
@@ -16,9 +54,14 @@ export default function HistoryPage() {
         <div className="flex items-center gap-4">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input placeholder="Search vehicle..." className="pl-10 h-10 w-64 bg-secondary/20" />
+            <Input 
+              placeholder="Search vehicle or ID..." 
+              className="pl-10 h-10 w-64 bg-secondary/20" 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
-          <Button variant="outline" className="gap-2">
+          <Button variant="outline" className="gap-2" onClick={handleExportCSV}>
             <Download className="w-4 h-4" /> Export CSV
           </Button>
         </div>
@@ -38,15 +81,19 @@ export default function HistoryPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <TableRow key={i} className="border-border hover:bg-secondary/20 transition-colors">
-                  <TableCell className="font-mono text-xs text-primary">FLOW-B92{i}</TableCell>
-                  <TableCell className="font-bold">ABC-1234</TableCell>
+              {filteredBookings.map((booking) => (
+                <TableRow key={booking.id} className="border-border hover:bg-secondary/20 transition-colors">
+                  <TableCell className="font-mono text-xs text-primary">{booking.id}</TableCell>
+                  <TableCell className="font-bold">{booking.vehicleNumber}</TableCell>
                   <TableCell className="text-muted-foreground">Main Hub Station</TableCell>
-                  <TableCell>Oct {15 + i}, 2023 • 10:30 AM</TableCell>
+                  <TableCell>{booking.slotDate} • {booking.slotTime}</TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="bg-green-500/10 text-green-500 border-green-500/20">
-                      Completed
+                    <Badge variant="outline" className={
+                      booking.status === 'Completed' 
+                        ? "bg-green-500/10 text-green-500 border-green-500/20" 
+                        : "bg-blue-500/10 text-blue-500 border-blue-500/20"
+                    }>
+                      {booking.status}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
@@ -57,6 +104,13 @@ export default function HistoryPage() {
                   </TableCell>
                 </TableRow>
               ))}
+              {filteredBookings.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={6} className="h-32 text-center text-muted-foreground italic">
+                    No matching bookings found.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </CardContent>

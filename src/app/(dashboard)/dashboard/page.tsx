@@ -96,7 +96,9 @@ export default function UserDashboard() {
                 </div>
               ))}
               <Button variant="outline" className="w-full border-dashed border-2 hover:border-primary hover:bg-primary/5 text-muted-foreground hover:text-primary h-12">
-                View All Transaction History
+                <Link href="/history" className="w-full h-full flex items-center justify-center">
+                  View All Transaction History
+                </Link>
               </Button>
             </div>
           </CardContent>
